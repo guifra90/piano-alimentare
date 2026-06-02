@@ -166,31 +166,119 @@
 
   /* WEEK */
   .day-card {
-    padding: 16px; border-radius: 16px; margin-bottom: 8px;
+    border-radius: 16px; margin-bottom: 8px;
     background: var(--surface); border: 1px solid var(--line);
+    overflow: hidden;
   }
   .day-card.today { border-color: var(--ink); }
-  .day-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .day-card.open { background: var(--bg); }
+
+  .day-head {
+    display: flex; align-items: center;
+    padding: 4px;
+    gap: 4px;
+  }
+  .day-head-left {
+    flex: 1; padding: 10px 12px;
+    display: flex; align-items: center; gap: 8px;
+    text-align: left;
+    border-radius: 12px;
+    -webkit-tap-highlight-color: rgba(31,27,22,0.04);
+  }
+  .day-head-right {
+    display: flex; align-items: center; gap: 6px;
+    padding-right: 8px;
+  }
+  .day-chev-btn {
+    width: 32px; height: 32px; border-radius: 999px;
+    display: flex; align-items: center; justify-content: center;
+    -webkit-tap-highlight-color: rgba(31,27,22,0.04);
+  }
   .day-name { font-family: 'Fraunces', Georgia, serif; font-size: 18px; font-weight: 500; }
   .badge {
     font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase;
     padding: 2px 8px; border-radius: 999px;
     background: var(--ink); color: var(--bg);
   }
-  .day-toggle {
-    display: flex; align-items: center; gap: 6px;
-    padding: 4px 12px; border-radius: 999px;
+  .day-toggle-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 6px 12px; border-radius: 999px;
     font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
     font-weight: 500;
     border: 1px solid var(--line); color: var(--muted);
     background: transparent;
+    cursor: pointer;
+    transition: transform .1s ease;
+    -webkit-tap-highlight-color: transparent;
   }
-  .day-toggle.train {
+  .day-toggle-pill:active {
+    transform: scale(0.95);
+  }
+  .day-toggle-pill.train {
     background: var(--olive-dark); color: var(--bg);
     border-color: var(--olive-dark);
   }
+
+  .day-preview {
+    padding: 0 16px 14px;
+  }
   .day-meal { font-size: 12px; line-height: 1.4; color: var(--muted); margin-top: 4px; }
+  .day-meal:first-child { margin-top: 0; }
   .day-meal b { color: var(--ink); font-weight: 500; }
+
+  .day-body { padding: 0 16px 12px; }
+  .day-divider { height: 1px; background: var(--line); margin-bottom: 12px; }
+
+  .week-meal {
+    margin-bottom: 12px;
+  }
+  .week-meal:last-child { margin-bottom: 0; }
+  .week-meal-head {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 6px;
+  }
+  .week-meal-icon {
+    width: 24px; height: 24px; border-radius: 999px;
+    background: var(--surface);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--olive-dark);
+  }
+  .week-meal-label {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    font-weight: 500; color: var(--muted);
+  }
+  .week-meal-section {
+    margin-top: 8px;
+  }
+  .week-meal-sublabel {
+    font-size: 9.5px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 2px;
+  }
+  .week-meal-text {
+    font-size: 13px; line-height: 1.55; color: var(--ink);
+  }
+  .week-meal-text.bold { font-weight: 500; }
+
+  .day-footer {
+    padding: 12px 16px 16px;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .day-footer-hint {
+    font-size: 10.5px; color: var(--muted); font-style: italic;
+    text-align: center; margin-bottom: 8px;
+  }
+  .day-toggle-btn {
+    width: 100%; padding: 10px;
+    border-radius: 10px;
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 500;
+    background: transparent;
+    border: 1px solid var(--olive-dark); color: var(--olive-dark);
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .day-toggle-btn.train {
+    border-color: var(--line); color: var(--muted);
+  }
 
   /* WORKOUT */
   .accordion {
@@ -388,6 +476,15 @@
   .shop-category-title .progress-mini {
     font-family: 'Outfit', sans-serif;
     font-size: 11px; font-weight: 500; color: var(--muted);
+  }
+  .shop-category-subtitle {
+    margin: -6px 0 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(184,156,84,0.10);
+    border: 1px solid rgba(184,156,84,0.25);
+    color: #6B5424;
+    font-size: 11px; line-height: 1.5;
   }
 
   .shop-item {
@@ -768,58 +865,59 @@ const SHOPPING_LIST = [
   {
     category: 'Frutta e verdura',
     items: [
-      { id:'frutta-fresca', name:'Frutta fresca di stagione', l:'1.5 kg', f:'2 kg', t:'3.5 kg', note:'mele, pere, banane, frutti rossi, kiwi…' },
-      { id:'verdure', name:'Verdure miste (cotte e crude)', l:'1.5 kg', f:'2 kg', t:'3.5 kg', note:'spinaci, zucchine, broccoli, insalata, pomodori…' },
-      { id:'patate', name:'Patate o patate dolci', l:'500 g', f:'700 g', t:'1.2 kg', note:'opzionali per pranzo/cena giorni allenamento' },
+      { id:'frutta-fresca', name:'Frutta fresca di stagione', l:'1.5 kg', f:'2 kg', t:'3.5 kg', note:'mele, pere, banane, frutti rossi, kiwi… serve per 10 spuntini settimanali' },
+      { id:'verdure', name:'Verdure miste (cotte e crude)', l:'2 kg', f:'2.5 kg', t:'4.5 kg', note:'spinaci, zucchine, broccoli, insalata, pomodori… 14 porzioni a settimana' },
+      { id:'patate', name:'Patate o patate dolci (opzionali)', l:'—', f:'—', t:'—', note:'solo se le scegli come alternativa al riso a pranzo (220 g) o al pane a cena (150 g)' },
     ]
   },
   {
     category: 'Pesce',
     items: [
-      { id:'pesce-magro', name:'Pesce magro (merluzzo, nasello, orata o spigola)', l:'750 g', f:'950 g', t:'1.7 kg' },
-      { id:'salmone', name:'Salmone', l:'200 g', f:'250 g', t:'450 g', note:'1× a settimana' },
-      { id:'tonno', name:'Tonno all\'olio (scatolette)', l:'100 g sg.', f:'140 g sg.', t:'240 g sg.', note:'1-2 scatolette piccole' },
+      { id:'pesce-magro', name:'Pesce magro (merluzzo, nasello, orata o spigola)', l:'550 g', f:'700 g', t:'1.25 kg', note:'lun cena + mer cena + ven pranzo' },
+      { id:'salmone', name:'Salmone', l:'200 g', f:'250 g', t:'450 g', note:'1× a settimana, alternativa a domenica' },
+      { id:'tonno', name:'Tonno all\'olio (scatolette)', l:'100 g sg.', f:'140 g sg.', t:'240 g sg.', note:'mer pranzo · 1-2 scatolette piccole' },
     ]
   },
   {
     category: 'Carne',
     items: [
-      { id:'pollo', name:'Pollo o tacchino (petto)', l:'350 g', f:'500 g', t:'850 g' },
-      { id:'hamburger', name:'Hamburger carne bianca magra', l:'150 g', f:'200 g', t:'350 g', note:'macinato fresco' },
+      { id:'pollo', name:'Pollo o tacchino (petto)', l:'350 g', f:'500 g', t:'850 g', note:'lun + gio + dom (pranzo)' },
+      { id:'hamburger', name:'Hamburger carne bianca magra', l:'150 g', f:'200 g', t:'350 g', note:'ven cena · macinato fresco' },
     ]
   },
   {
     category: 'Latticini e uova',
     items: [
-      { id:'yogurt-fage', name:'Yogurt Fage Trublend (vasetti 150 g)', l:'4 vasetti', f:'~6 vasetti', t:'10 vasetti', note:'per colazione giorni riposo' },
-      { id:'yogurt-greco', name:'Yogurt greco 0% (per spuntini)', l:'450 g', f:'600 g', t:'1 kg', note:'3-4 vasetti grandi' },
-      { id:'fiocchi-latte', name:'Fiocchi di latte', l:'400 g', f:'500 g', t:'900 g', note:'2 confezioni' },
-      { id:'uova', name:'Uova fresche medie', l:'4', f:'6', t:'10', note:'1 confezione da 10' },
-      { id:'albume', name:'Albume in cartone (opzionale)', l:'1 confezione', f:'1 confezione', t:'1-2 confezioni', note:'per pancake/porridge' },
+      { id:'yogurt-fage', name:'Yogurt Fage Trublend (vasetti 150 g)', l:'4 vasetti', f:'~6 vasetti', t:'10 vasetti', note:'colazione 4 giorni di riposo' },
+      { id:'yogurt-greco', name:'Yogurt greco 0% (per spuntini)', l:'450 g', f:'600 g', t:'1 kg', note:'spuntino pomeriggio giorni allenamento · 3 vasetti piccoli' },
+      { id:'fiocchi-latte', name:'Fiocchi di latte', l:'400 g', f:'500 g', t:'900 g', note:'mar pranzo + gio cena · 2 confezioni' },
+      { id:'uova', name:'Uova fresche medie', l:'4', f:'6', t:'10', note:'mar cena + sab pranzo · 1 confezione da 10' },
+      { id:'albume', name:'Albume in cartone (opzionale)', l:'1 brick', f:'1 brick', t:'1 brick', note:'solo se fai pancake o porridge · dura più settimane' },
     ]
   },
   {
     category: 'Cereali, pane e affini',
     items: [
-      { id:'riso', name:'Riso basmati o integrale', l:'400 g', f:'550 g', t:'950 g' },
-      { id:'pasta', name:'Pasta integrale (opzionale)', l:'~150 g', f:'~200 g', t:'~350 g', note:'1-2 volte/sett al posto del riso' },
-      { id:'pane-int', name:'Pane integrale (per cena giorni allenamento)', l:'200 g', f:'250 g', t:'450 g' },
-      { id:'pane-tost', name:'Pane tostato integrale (per colazione giorni allenamento)', l:'150 g', f:'250 g', t:'400 g', note:'1 confezione' },
-      { id:'fiocchi-avena', name:'Fiocchi d\'avena', l:'120 g', f:'160 g', t:'280 g' },
-      { id:'gallette', name:'Gallette di mais', l:'1 confezione', f:'1 confezione', t:'1-2 confezioni', note:'per cena giorni riposo' },
-      { id:'fresella', name:'Fresella integrale (alternativa)', l:'1 confezione', f:'1 confezione', t:'1 confezione', note:'opzionale al posto delle gallette' },
+      { id:'riso', name:'Riso basmati o integrale', l:'400 g', f:'550 g', t:'950 g', note:'pranzo tutti i giorni (70 g allen, 50 g riposo)' },
+      { id:'pasta', name:'Pasta integrale (opzionale)', l:'~140 g', f:'~180 g', t:'~320 g', note:'1-2 volte/sett al posto del riso' },
+      { id:'pane-int', name:'Pane integrale (per cena giorni allenamento)', l:'180 g', f:'240 g', t:'420 g', note:'60 g × 3 cene' },
+      { id:'pane-tost', name:'Pane tostato integrale (per colazione giorni allenamento)', l:'150 g', f:'240 g', t:'400 g', note:'50 g × 3 colazioni · 1 confezione' },
+      { id:'fiocchi-avena', name:'Fiocchi d\'avena', l:'120 g', f:'160 g', t:'280 g', note:'30 g × 4 colazioni di riposo' },
+      { id:'gallette', name:'Gallette di mais', l:'8-12 pezzi', f:'12-16 pezzi', t:'20-25 pezzi', note:'cena giorni riposo · 1 confezione dura ~2 settimane' },
+      { id:'fresella', name:'Fresella integrale (alternativa)', l:'—', f:'—', t:'—', note:'opzionale al posto delle gallette · 35 g a cena' },
     ]
   },
   {
     category: 'Dispensa',
+    subtitle: 'Questi articoli si comprano "a vasetto/bottiglia" perché durano più settimane — non vanno ricomprati ogni spesa.',
     items: [
-      { id:'olio-evo', name:'Olio extravergine d\'oliva', l:'~150 g', f:'~210 g', t:'~360 g', note:'1 bottiglia copre più settimane' },
-      { id:'marmellata', name:'Marmellata 100% frutta (Rigoni di Asiago o Zuegg)', l:'1 vasetto', f:'1 vasetto', t:'1 vasetto', note:'copre più settimane' },
-      { id:'burro-arachidi', name:'Burro 100% arachidi', l:'1 vasetto', f:'1 vasetto', t:'1 vasetto', note:'copre più settimane' },
-      { id:'frutta-secca', name:'Frutta secca (mandorle, noci, nocciole)', l:'~90 g', f:'~150 g', t:'~240 g' },
-      { id:'proteine-polv', name:'Proteine in polvere isolate', l:'~140 g', f:'~190 g', t:'~330 g', note:'~10 misurini totali' },
-      { id:'bevanda-veg', name:'Bevanda di riso o avena', l:'600 ml', f:'750 ml', t:'~1.5 L', note:'1 brick da 1L' },
-      { id:'cannella-cacao', name:'Cannella o cacao amaro', l:'q.b.', f:'q.b.', t:'q.b.', note:'per pancake e porridge' },
+      { id:'olio-evo', name:'Olio extravergine d\'oliva', l:'1 bottiglia', f:'1 bottiglia', t:'1 bottiglia', note:'~140 g/sett a testa · bottiglia da 500 ml copre ~1 mese' },
+      { id:'marmellata', name:'Marmellata 100% frutta (Rigoni di Asiago o Zuegg)', l:'1 vasetto', f:'1 vasetto', t:'1 vasetto', note:'~42 g/sett · vasetto da 250 g copre ~6 settimane' },
+      { id:'burro-arachidi', name:'Burro 100% arachidi', l:'1 vasetto', f:'1 vasetto', t:'1 vasetto', note:'~85 g/sett · vasetto da 350 g copre ~4 settimane' },
+      { id:'frutta-secca', name:'Frutta secca (mandorle, noci, nocciole)', l:'~90 g', f:'~150 g', t:'~240 g', note:'spuntini + colazioni' },
+      { id:'proteine-polv', name:'Proteine in polvere isolate', l:'~140 g', f:'~190 g', t:'~330 g', note:'~5-6 misurini · barattolo da 900 g copre ~6 settimane' },
+      { id:'bevanda-veg', name:'Bevanda di riso o avena', l:'600 ml', f:'750 ml', t:'~1.5 L', note:'colazione giorni allenamento · 1 brick da 1 L copre la settimana' },
+      { id:'cannella-cacao', name:'Cannella o cacao amaro', l:'q.b.', f:'q.b.', t:'q.b.', note:'per pancake e porridge · si comprano una volta e durano mesi' },
     ]
   },
 ];
@@ -869,6 +967,7 @@ const state = {
   refSection: 'sost',
   editing: null,
   checkedShopping: {},
+  openDay: -1,
 };
 
 // Storage: localStorage (persistente su web e mobile browser)
@@ -919,19 +1018,20 @@ function persistShopping() { storageSet('shopping-checked', JSON.stringify(state
 const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function isTrainingToday() { return !!state.trainingByDay[todayIdx()]; }
+function isTrainingDay(dayIdx) { return !!state.trainingByDay[dayIdx]; }
 
-function getMeal(key) {
-  const variant = isTrainingToday() ? 'training' : 'rest';
+function getMeal(key, variant) {
+  variant = variant || (isTrainingToday() ? 'training' : 'rest');
   const customKey = state.profile + '-' + variant + '-' + key;
   if (state.customMeals[customKey] != null) return state.customMeals[customKey];
   return MEAL_TEMPLATES[state.profile][variant][key];
 }
 
-function getProtein(meal) {
-  const today = todayIdx();
-  const customKey = state.profile + '-protein-' + today + '-' + meal;
+function getProtein(meal, dayIdx) {
+  if (dayIdx == null) dayIdx = todayIdx();
+  const customKey = state.profile + '-protein-' + dayIdx + '-' + meal;
   if (state.customMeals[customKey] != null) return state.customMeals[customKey];
-  return PROTEINS_BY_DAY[today][meal][state.profile];
+  return PROTEINS_BY_DAY[dayIdx][meal][state.profile];
 }
 
 // ============================================================
@@ -1080,20 +1180,96 @@ function renderWeek() {
   DAYS_FULL.forEach((day, i) => {
     const isToday = i === today;
     const isTrain = !!state.trainingByDay[i];
+    const isOpen = state.openDay === i;
+    const variant = isTrain ? 'training' : 'rest';
     const delay = (i * 0.04).toFixed(2);
+
+    let bodyHtml = '';
+    if (isOpen) {
+      const meals = [
+        { key:'colazione', label:'Colazione', icon:ICONS.coffee, val:getMeal('colazione', variant) },
+        { key:'spuntinoMattina', label:'Spuntino mattina', icon:ICONS.apple, val:getMeal('spuntinoMattina', variant) },
+        { key:'pranzo', label:'Pranzo', icon:ICONS.utensils, isLD:true, meal:'pranzo' },
+        { key:'spuntinoPomeriggio', label:'Spuntino pomeriggio', icon:ICONS.cookie, val:getMeal('spuntinoPomeriggio', variant) },
+        { key:'cena', label:'Cena', icon:ICONS.soup, isLD:true, meal:'cena' },
+      ];
+
+      let mealsHtml = '';
+      meals.forEach(m => {
+        if (m.isLD) {
+          const baseKey = m.meal === 'pranzo' ? 'pranzoBase' : 'cenaBase';
+          const base = getMeal(baseKey, variant);
+          const protein = getProtein(m.meal, i);
+          mealsHtml += `
+            <div class="week-meal">
+              <div class="week-meal-head">
+                <div class="week-meal-icon">${m.icon}</div>
+                <div class="week-meal-label">${m.label}</div>
+              </div>
+              <div class="week-meal-section">
+                <div class="week-meal-sublabel">Secondo</div>
+                <div class="week-meal-text bold">${esc(protein)}</div>
+              </div>
+              <div class="week-meal-section">
+                <div class="week-meal-sublabel">Carbo, verdure e condimento</div>
+                <div class="week-meal-text">${esc(base)}</div>
+              </div>
+            </div>
+          `;
+        } else {
+          mealsHtml += `
+            <div class="week-meal">
+              <div class="week-meal-head">
+                <div class="week-meal-icon">${m.icon}</div>
+                <div class="week-meal-label">${m.label}</div>
+              </div>
+              <div class="week-meal-text">${esc(m.val)}</div>
+            </div>
+          `;
+        }
+      });
+
+      bodyHtml = `
+        <div class="day-body">
+          <div class="day-divider"></div>
+          ${mealsHtml}
+        </div>
+      `;
+    }
+
     daysHtml += `
-      <div class="day-card ${isToday ? 'today' : ''} anim-in" style="animation-delay:${delay}s">
+      <div class="day-card ${isToday ? 'today' : ''} ${isOpen ? 'open' : ''} anim-in" style="animation-delay:${delay}s">
         <div class="day-head">
-          <div style="display:flex;align-items:center;gap:8px">
+          <button class="day-head-left" data-action="open-day" data-day="${i}">
             <div class="day-name">${day}</div>
             ${isToday ? '<span class="badge">Oggi</span>' : ''}
-          </div>
-          <button class="day-toggle ${isTrain ? 'train' : ''}" data-action="toggle-day" data-day="${i}">
-            ${isTrain ? ICONS.dumbbellSm + ' Allen.' : ICONS.moonSm + ' Riposo'}
           </button>
+          <div class="day-head-right">
+            <button class="day-toggle-pill ${isTrain ? 'train' : ''}" data-action="toggle-day" data-day="${i}" aria-label="Cambia tipo giorno">
+              ${isTrain ? ICONS.dumbbellSm + ' Allen.' : ICONS.moonSm + ' Riposo'}
+            </button>
+            <button class="day-chev-btn" data-action="open-day" data-day="${i}" aria-label="Apri dettagli">
+              <div class="accordion-chev ${isOpen ? 'open' : ''}">${ICONS.chevDown}</div>
+            </button>
+          </div>
         </div>
-        <div class="day-meal"><b>Pranzo:</b> ${esc(PROTEINS_BY_DAY[i].pranzo[state.profile])}</div>
-        <div class="day-meal"><b>Cena:</b> ${esc(PROTEINS_BY_DAY[i].cena[state.profile])}</div>
+        ${!isOpen ? `
+          <div class="day-preview">
+            <div class="day-meal"><b>Pranzo:</b> ${esc(PROTEINS_BY_DAY[i].pranzo[state.profile])}</div>
+            <div class="day-meal"><b>Cena:</b> ${esc(PROTEINS_BY_DAY[i].cena[state.profile])}</div>
+          </div>
+        ` : ''}
+        ${bodyHtml}
+        ${isOpen ? `
+          <div class="day-footer">
+            <div class="day-footer-hint">Tocca il pallino qui sopra per cambiare tipo di giorno</div>
+            <button class="day-toggle-btn ${isTrain ? 'train' : ''}" data-action="toggle-day" data-day="${i}">
+              ${isTrain
+                ? ICONS.moonSm + ' Segna come riposo'
+                : ICONS.dumbbellSm + ' Segna come allenamento'}
+            </button>
+          </div>
+        ` : ''}
       </div>
     `;
   });
@@ -1102,7 +1278,7 @@ function renderWeek() {
     <div class="anim-in" style="margin-bottom:20px">
       <div class="page-eyebrow">Panoramica</div>
       <h2 class="page-title">Settimana</h2>
-      <div class="page-sub">Tocca un giorno per segnarlo come allenamento o riposo.</div>
+      <div class="page-sub">Tocca un giorno per vedere tutti i pasti nel dettaglio.</div>
     </div>
     ${daysHtml}
   `;
@@ -1372,20 +1548,25 @@ function renderSpesa() {
       </div>
     `;
 
+    if (cat.subtitle) {
+      html += `<div class="shop-category-subtitle anim-in" style="animation-delay:${delay}s">${esc(cat.subtitle)}</div>`;
+    }
+
     cat.items.forEach((it, ii) => {
       const isChecked = !!state.checkedShopping[it.id];
       const itemDelay = (delay * 1 + ii * 0.02).toFixed(2);
+      const isOptional = it.l === '—';
       html += `
-        <div class="shop-item ${isChecked ? 'checked' : ''} anim-in" style="animation-delay:${itemDelay}s" data-action="toggle-shop" data-id="${esc(it.id)}">
+        <div class="shop-item ${isChecked ? 'checked' : ''} ${isOptional ? 'optional' : ''} anim-in" style="animation-delay:${itemDelay}s" data-action="toggle-shop" data-id="${esc(it.id)}">
           <div class="shop-checkbox">${ICONS.check}</div>
           <div class="shop-content">
             <div class="shop-name">${esc(it.name)}</div>
             ${it.note ? `<div class="shop-note">${esc(it.note)}</div>` : ''}
-            <div class="shop-pills">
+            ${!isOptional ? `<div class="shop-pills">
               <span class="pill pill-l"><span class="pill-label">L</span> ${esc(it.l)}</span>
               <span class="pill pill-f"><span class="pill-label">F</span> ${esc(it.f)}</span>
               <span class="pill pill-t"><span class="pill-label">T</span> ${esc(it.t)}</span>
-            </div>
+            </div>` : ''}
           </div>
         </div>
       `;
@@ -1398,7 +1579,7 @@ function renderSpesa() {
 
   html += `
     <div class="footer-note">
-      <b>Nota:</b> le quantità si basano sulla settimana tipo del piano (calendario fisso dei secondi + 3 allenamenti / 4 riposi). Frutta e verdura sono indicative — scegli in base alla stagione e ai tuoi gusti.
+      <b>Quantità calcolate</b> sulla settimana tipo del piano: 3 giorni allenamento + 4 di riposo, calendario fisso dei secondi. Frutta e verdura sono indicative — scegli in base alla stagione. Gli articoli della dispensa (olio, marmellata, burro arachidi, proteine) si comprano "a vasetto" perché durano più settimane: <b>non vanno ricomprati ogni spesa</b>.
     </div>
   `;
 
@@ -1479,6 +1660,10 @@ document.addEventListener('click', (e) => {
     const d = parseInt(target.dataset.day, 10);
     state.trainingByDay[d] = !state.trainingByDay[d];
     persistTraining();
+    render();
+  } else if (action === 'open-day') {
+    const d = parseInt(target.dataset.day, 10);
+    state.openDay = state.openDay === d ? -1 : d;
     render();
   } else if (action === 'open-workout') {
     const i = parseInt(target.dataset.idx, 10);
